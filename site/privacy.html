@@ -88,6 +88,9 @@ main:has(.bhero)>.wrap{max-width:none;padding:0}
 .prog li.done .dot b{display:none}
 .prog li.done .dot svg{display:block}
 .prog li.on .lbl,.prog li.done .lbl{color:var(--navy)}
+/* desktop: every step shares one grid cell, so the card is always the size of the tallest step */
+@media (min-width:701px){.bform .steps{display:grid}.bform .step{grid-area:1/1}.bform .step[hidden]{display:block;visibility:hidden}
+.bcard.sent{display:flex;flex-direction:column}.bcard.sent .bthanks{margin:auto 0}.bcard.sent .prog{width:100%}}
 .bform h2{margin:0 0 2px;font-size:1.2rem;outline:0}
 .bform .sub{color:var(--muted);font-size:.92rem;margin:0 0 12px}
 .bform label{display:grid;gap:5px;align-content:start;font-weight:700;font-size:.92rem;margin-bottom:12px}

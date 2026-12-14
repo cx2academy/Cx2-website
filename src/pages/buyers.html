@@ -182,7 +182,7 @@
     if(n===2&&!picked("areas").length&&!F.zips.value.trim())return ["Pick at least one area, or type the zip codes you buy in.",f.querySelector('input[name="areas"]')];
     return null;
   }
-  if(/[?&]confirmed=1/.test(location.search)){document.getElementById("confirmed").hidden=false;f.hidden=true;progress(4);}
+  if(/[?&]confirmed=1/.test(location.search)){document.getElementById("confirmed").hidden=false;f.hidden=true;progress(4);card.classList.add("sent");}
   f.addEventListener("input",function(e){if(e.target.getAttribute("aria-invalid"))e.target.removeAttribute("aria-invalid");});
 
   f.addEventListener("submit",function(e){
@@ -218,8 +218,8 @@
         Object.keys(data).forEach(function(k){var v=data[k];fd.append(k,Array.isArray(v)?v.join("; "):String(v));});
         var c=res.checks||{};if(c.crm)fd.append("crm",c.crm);
         return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fd}).catch(function(){}).then(function(){
-          var card=document.querySelector(".bcard");
-          f.hidden=true;progress(4);var t=document.getElementById("buyerThanks");t.hidden=false;
+          var card=document.querySelector(".bcard");if(innerWidth>700)card.style.minHeight=card.offsetHeight+"px";
+          f.hidden=true;progress(4);card.classList.add("sent");var t=document.getElementById("buyerThanks");t.hidden=false;
           document.getElementById("thx-name").textContent=name.split(/\s+/)[0];
           if(data.email_consent&&c.crm==="confirmation email sent"){document.getElementById("thx-addr").textContent=email;document.getElementById("thx-email").hidden=false;}
           document.getElementById("vcard").href=vcard();
