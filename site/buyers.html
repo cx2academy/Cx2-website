@@ -70,7 +70,6 @@ ol.checks h2{margin:4px 0 6px;font-size:1.2rem}
 .bform input:not([type=checkbox]):not([type=radio]),.bform select{font:inherit;font-weight:400;font-size:1rem;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .bform input:focus,.bform select:focus{border-color:var(--navy-3);outline:none;box-shadow:0 0 0 3px rgba(44,79,158,.18)}
 .bform [aria-invalid=true]{border-color:#B42318!important;box-shadow:0 0 0 3px rgba(180,35,24,.14)!important}
-.bform .hint{font-weight:400;color:var(--muted);font-size:.8rem;line-height:1.4}
 .bform .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin-bottom:14px}
 @media (max-width:600px){.bform .row2{grid-template-columns:1fr}}
 .bform .q{font-weight:700;font-size:.95rem;margin:16px 0 8px}
@@ -121,7 +120,7 @@ footer a{color:#fff}
       <label><span>Company or LLC <small>(optional)</small></span><input id="b-company" name="company" autocomplete="organization"></label>
     </div>
     <div class="row2">
-      <label>Mobile phone<input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(713) 555-0123"><small class="hint">Your own cell, please. App and burner numbers (Google Voice, TextNow and similar) can't be accepted.</small></label>
+      <label>Mobile phone<input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(713) 555-0123"></label>
       <label>Email<input id="b-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
     </div>
   </fieldset>
@@ -232,29 +231,9 @@ footer a{color:#fff}
 (function(){
   var KEY="4f02380b-3938-41e6-a22f-552dcfeeee2b", PHONE="(346) 517-2534", TEL="3465172534";
   var f=document.getElementById("buyerForm"), F=f.elements, err=document.getElementById("b-err"), send=document.getElementById("b-send");
-  var TOLLFREE=["800","833","844","855","866","877","888","900"];
-  var DISPOSABLE=["mailinator.com","guerrillamail.com","guerrillamail.net","sharklasers.com","grr.la","10minutemail.com","10minutemail.net","temp-mail.org","temp-mail.io","tempmail.com","tempmailo.com","yopmail.com","yopmail.net","trashmail.com","getnada.com","nada.email","dispostable.com","maildrop.cc","throwawaymail.com","fakeinbox.com","emailondeck.com","mohmal.com","tempr.email","mytemp.email","burnermail.io","mailnesia.com","1secmail.com","1secmail.net","tempail.com","inboxkitten.com","moakt.com","emailfake.com","mail.tm","mail.gw","dropmail.me","20minutemail.com","discard.email","harakirimail.com","getairmail.com","spam4.me","mintemail.com","mailpoof.com","tmpmail.org","tmpmail.net"];
-  var TYPOS={"gmial.com":"gmail.com","gmai.com":"gmail.com","gmal.com":"gmail.com","gamil.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gnail.com":"gmail.com","yaho.com":"yahoo.com","yahoo.co":"yahoo.com","yahooo.com":"yahoo.com","hotmial.com":"hotmail.com","hotmail.co":"hotmail.com","outlok.com":"outlook.com","outlook.co":"outlook.com","iclod.com":"icloud.com","icloud.co":"icloud.com","aol.co":"aol.com"};
-
   function digits(v){var d=v.replace(/\D/g,"");if(d.length===11&&d[0]==="1")d=d.slice(1);return d;}
-  function phoneProblem(v){
-    var d=digits(v);
-    if(d.length!==10)return "Enter a 10-digit US phone number.";
-    var a=d.slice(0,3), x=d.slice(3,6);
-    if(/^[01]/.test(a)||/^[01]/.test(x)||/11$/.test(a)||/11$/.test(x))return "That isn't a real US phone number. Please check it.";
-    if(TOLLFREE.indexOf(a)>-1)return "Please use your own cell, not a toll-free number.";
-    if(x==="555"&&/^01/.test(d.slice(6)))return "That's a placeholder number. Please enter your real cell.";
-    if(/^(\d)\1+$/.test(d)||d==="1234567890"||/^\d{3}(1234567|0000000)$/.test(d))return "That doesn't look like a real number. Please check it.";
-    return "";
-  }
-  function emailProblem(v){
-    v=v.trim().toLowerCase();
-    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v))return "Enter a full email address, like you@company.com.";
-    var dom=v.split("@")[1];
-    if(TYPOS[dom])return "Did you mean @"+TYPOS[dom]+"? Please fix the email.";
-    if(DISPOSABLE.indexOf(dom)>-1)return "Temporary email addresses can't be used. Please use the email you check.";
-    return "";
-  }
+  function phoneProblem(v){return digits(v).length===10?"":"Enter a 10-digit phone number.";}
+  function emailProblem(v){return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim())?"":"Enter a full email address, like you@company.com.";}
   function picked(name){return [].map.call(f.querySelectorAll('input[name="'+name+'"]:checked'),function(i){return i.value;});}
   function show(msg,el){err.textContent=msg;err.hidden=!msg;if(el){el.setAttribute("aria-invalid","true");el.focus();}}
   function vcard(){
@@ -284,9 +263,9 @@ footer a{color:#fff}
       consent_sms_text:F.sms_consent.checked?document.getElementById("t-sms").textContent:"",
       consent_at:now, page_url:location.href
     };
-    send.disabled=true;send.textContent="Checking your details...";
+    send.disabled=true;send.textContent="Sending...";
 
-    // 1) check the email and phone on our server (real mailbox domain, not an app or burner number) and add to the CRM
+    // 1) add the buyer to the CRM (Brevo), if it is set up
     fetch("/api/buyers",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
       .then(function(r){return r.json().catch(function(){return {ok:true,checks:{server:"unavailable"}};}).then(function(j){return j;});},
             function(){return {ok:true,checks:{server:"unavailable"}};})
@@ -297,7 +276,7 @@ footer a{color:#fff}
         fd.append("access_key",KEY);fd.append("subject","New cash buyer: "+name);fd.append("from_name","Cx2 buyers list form");
         fd.append("replyto",email);
         Object.keys(data).forEach(function(k){var v=data[k];fd.append(k,Array.isArray(v)?v.join("; "):String(v));});
-        var c=res.checks||{};fd.append("checks","email: "+(c.email||"format only")+" | phone: "+(c.phone||"format only")+(c.crm?" | CRM: "+c.crm:""));
+        var c=res.checks||{};if(c.crm)fd.append("crm",c.crm);
         return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fd}).catch(function(){}).then(function(){
           f.hidden=true;var t=document.getElementById("buyerThanks");t.hidden=false;
           document.getElementById("thx-name").textContent=name.split(/\s+/)[0];
