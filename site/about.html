@@ -66,8 +66,8 @@ ol.checks h2{margin:4px 0 6px;font-size:1.2rem}
 /* buyers-list page: photo background, one white card, 3-step form with a progress line */
 main:has(.bhero){padding:0}
 main:has(.bhero)>.wrap{max-width:none;padding:0}
-.bhero{position:relative;min-height:calc(100vh - 71px);padding:48px 18px 64px;background:#2A2150 url("buyers-bg.jpg") center 40%/cover no-repeat;isolation:isolate}
-.bhero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,16,44,.30),rgba(18,16,44,.55))}
+.bhero{position:relative;min-height:calc(100vh - 71px);padding:48px 18px 64px;background:#1B3A5C url("buyers-bg.jpg") center 30%/cover no-repeat;isolation:isolate}
+.bhero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,35,87,.55),rgba(15,35,87,.25) 45%,rgba(15,35,87,.45))}
 @media (max-width:700px){.bhero{background-image:url("buyers-bg-1200.jpg");padding:30px 12px 40px}}
 .bhero-in{max-width:620px;margin:0 auto}
 .bhero h1{color:#fff;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.35)}
@@ -125,6 +125,8 @@ main:has(.bhero)>.wrap{max-width:none;padding:0}
 .fine{font-size:.76rem;color:var(--muted);line-height:1.5;margin:14px 0 0}
 .confirmed{background:var(--bg-2);border-radius:12px;padding:16px 18px;margin:0}
 .bthanks{outline:0;text-align:center}
+.credit{text-align:center;font-size:.72rem;color:rgba(255,255,255,.8);margin:16px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.credit a{color:inherit}
 .bcard.sent{display:flex;flex-direction:column}
 .bcard.sent .bthanks{margin:auto 0}
 .nw{white-space:nowrap}
