@@ -21,16 +21,20 @@
     <section class="step" data-step="1" aria-labelledby="h-s1">
       <h2 id="h-s1" tabindex="-1">Your contact info</h2>
       <p class="sub">Cooper calls every new buyer within 48 hours to confirm your criteria.</p>
-      <label>Full name<input id="b-name" name="name" autocomplete="name" required></label>
-      <label><span>Company or LLC <small>(optional)</small></span><input id="b-company" name="company" autocomplete="organization"></label>
-      <label>Mobile phone<input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(713) 555-0123"></label>
-      <label>Email<input id="b-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+      <div class="row2">
+        <label>Full name<input id="b-name" name="name" autocomplete="name" required></label>
+        <label><span>Company or LLC <small>(optional)</small></span><input id="b-company" name="company" autocomplete="organization"></label>
+      </div>
+      <div class="row2">
+        <label>Mobile phone<input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(713) 555-0123"></label>
+        <label>Email<input id="b-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+      </div>
     </section>
 
     <section class="step" data-step="2" aria-labelledby="h-s2" hidden>
       <h2 id="h-s2" tabindex="-1">Your buy box</h2>
       <p class="q">Where do you buy? <small>(pick all that apply)</small></p>
-      <div class="chips grid3">
+      <div class="chips grid4">
         <label><input type="checkbox" name="areas" value="Inside 610"><span>Inside 610</span></label>
         <label><input type="checkbox" name="areas" value="North (Aldine, Greenspoint, Spring)"><span>North <small>Aldine, Spring</small></span></label>
         <label><input type="checkbox" name="areas" value="Northeast (Kashmere, Humble, Kingwood)"><span>Northeast <small>Humble, Kingwood</small></span></label>
@@ -44,8 +48,8 @@
         <label><input type="checkbox" name="areas" value="Montgomery (The Woodlands, Conroe)"><span>Montgomery <small>Woodlands, Conroe</small></span></label>
         <label><input type="checkbox" name="areas" value="Galveston and Brazoria (League City, Texas City, Alvin)"><span>Galveston/Brazoria <small>League City, Alvin</small></span></label>
       </div>
-      <label class="mt"><span>Specific zip codes <small>(optional)</small></span><input id="b-zips" name="zips" inputmode="numeric" placeholder="77016, 77028, 77506"></label>
-      <div class="row2 mt">
+      <div class="row3 mt">
+        <label><span>Specific zip codes <small>(optional)</small></span><input id="b-zips" name="zips" inputmode="numeric" placeholder="77016, 77028, 77506"></label>
         <label>Lowest price
           <select id="b-min" name="price_min"><option value="">Any</option><option>$25,000</option><option>$50,000</option><option>$75,000</option><option>$100,000</option><option>$150,000</option><option>$200,000</option><option>$250,000</option><option>$300,000</option><option>$400,000</option></select>
         </label>
@@ -53,6 +57,7 @@
           <select id="b-max" name="price_max"><option value="">Any</option><option>$75,000</option><option>$100,000</option><option>$150,000</option><option>$200,000</option><option>$250,000</option><option>$300,000</option><option>$400,000</option><option>$500,000</option><option>$750,000+</option></select>
         </label>
       </div>
+      <div class="pair"><div>
       <p class="q">Property types</p>
       <div class="chips">
         <label><input type="checkbox" name="types" value="Single-family"><span>Single-family</span></label>
@@ -61,6 +66,7 @@
         <label><input type="checkbox" name="types" value="Mobile home with land"><span>Mobile home with land</span></label>
         <label><input type="checkbox" name="types" value="Lots and land"><span>Lots and land</span></label>
       </div>
+      </div><div>
       <p class="q">Rehab you'll take on</p>
       <div class="chips">
         <label><input type="checkbox" name="rehab" value="Light (paint, floors)"><span>Light</span></label>
@@ -69,10 +75,12 @@
         <label><input type="checkbox" name="rehab" value="Foundation or fire damage"><span>Foundation or fire</span></label>
         <label><input type="checkbox" name="rehab" value="Tear-down"><span>Tear-down</span></label>
       </div>
+      </div></div>
     </section>
 
     <section class="step" data-step="3" aria-labelledby="h-s3" hidden>
       <h2 id="h-s3" tabindex="-1">How you buy</h2>
+      <div class="pair"><div>
       <p class="q">Strategy</p>
       <div class="chips">
         <label><input type="checkbox" name="strategy" value="Flip"><span>Flip</span></label>
@@ -81,6 +89,7 @@
         <label><input type="checkbox" name="strategy" value="New construction"><span>New construction</span></label>
         <label><input type="checkbox" name="strategy" value="Wholetail"><span>Wholetail</span></label>
       </div>
+      </div><div>
       <p class="q">How fast can you close?</p>
       <div class="chips">
         <label><input type="radio" name="close" value="7 days or less"><span>7 days or less</span></label>
@@ -88,12 +97,15 @@
         <label><input type="radio" name="close" value="30 days"><span>30 days</span></label>
         <label><input type="radio" name="close" value="Over 30 days"><span>Over 30 days</span></label>
       </div>
+      </div></div>
+      <div class="pair"><div>
       <p class="q">How do you pay?</p>
       <div class="chips">
         <label><input type="radio" name="funding" value="Cash"><span>Cash</span></label>
         <label><input type="radio" name="funding" value="Hard or private money"><span>Hard or private money</span></label>
         <label><input type="radio" name="funding" value="Bank or DSCR loan"><span>Bank or DSCR loan</span></label>
       </div>
+      </div><div>
       <p class="q">Houses you bought in the last 12 months</p>
       <div class="chips">
         <label><input type="radio" name="purchases" value="0"><span>None yet</span></label>
@@ -102,6 +114,7 @@
         <label><input type="radio" name="purchases" value="6 to 10"><span>6 to 10</span></label>
         <label><input type="radio" name="purchases" value="11 or more"><span>11+</span></label>
       </div>
+      </div></div>
       <div class="consents">
         <label class="consent"><input type="checkbox" id="b-ok-email" name="email_consent" value="yes"><span id="t-email">Email me deals that match my criteria and occasional Houston market updates. You can unsubscribe from any email.</span></label>
         <label class="consent"><input type="checkbox" id="b-ok-sms" name="sms_consent" value="yes"><span id="t-sms">Text me deal alerts at this number. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to join the list.</span></label>
@@ -205,8 +218,8 @@
         Object.keys(data).forEach(function(k){var v=data[k];fd.append(k,Array.isArray(v)?v.join("; "):String(v));});
         var c=res.checks||{};if(c.crm)fd.append("crm",c.crm);
         return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fd}).catch(function(){}).then(function(){
-          var card=document.querySelector(".bcard");if(innerWidth>700)card.style.minHeight=card.offsetHeight+"px";
-          f.hidden=true;progress(4);card.classList.add("sent");var t=document.getElementById("buyerThanks");t.hidden=false;
+          var card=document.querySelector(".bcard");
+          f.hidden=true;progress(4);var t=document.getElementById("buyerThanks");t.hidden=false;
           document.getElementById("thx-name").textContent=name.split(/\s+/)[0];
           if(data.email_consent&&c.crm==="confirmation email sent"){document.getElementById("thx-addr").textContent=email;document.getElementById("thx-email").hidden=false;}
           document.getElementById("vcard").href=vcard();
