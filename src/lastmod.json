@@ -1,22 +1,26 @@
 {
  "about.html": {
-  "date": "2026-11-10",
-  "hash": "f618595f17965f2f3cc9d539ad435316bea799e96676e430043ecf319e2a6ed2"
+  "date": "2026-12-14",
+  "hash": "978e96589a3daa9efa5ad4248e36f51a41de001096891ce55a47f85f2f98c736"
+ },
+ "buyers.html": {
+  "date": "2026-12-14",
+  "hash": "ec17dd9261b914ec119a2146ff3869b95b9c034ddf5691e6b4e5d623ba846dc9"
  },
  "how-to-check-a-cash-home-buyer.html": {
-  "date": "2026-11-10",
-  "hash": "1aa53a567b09964b03710b5886730f31d106cb3bff0d564ca06d368b3a738359"
+  "date": "2026-12-14",
+  "hash": "5f5cdcb862ccefb98d8f74c2556625633551a6706639a2af2ca60da768a2f503"
  },
  "index.html": {
-  "date": "2026-11-10",
-  "hash": "7b737fc20a04972bcb5092408fc1e18d04c5ca1d42af84699ea80fcd05582ab0"
+  "date": "2026-12-14",
+  "hash": "450119c043df338bb34611a689033dbd39d467b56c13b3fd29ae2912fd9665f4"
  },
  "privacy.html": {
-  "date": "2026-11-10",
-  "hash": "d1d090ca22a837f747547e6037228d0c6e0302f579280fb40839a252722da34f"
+  "date": "2026-12-14",
+  "hash": "8322f647043ba962f56a86ade506b2e0cbd02e33f84044804d31159875b00a61"
  },
  "terms.html": {
-  "date": "2026-11-10",
-  "hash": "068fb47fd2ca8fc58841b7ef79ffcf2e2b125ed03c86a679835e04bf0e6050d6"
+  "date": "2026-12-14",
+  "hash": "f2fae9a94c849e79b5b5f43db6084e8bc57119c5c508c203b4b07d76ec8a1e6c"
  }
 }

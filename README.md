@@ -11,3 +11,4 @@ Landing page for Cx2 Homebuyers LLC (Greater Houston).
 - Structured data (business, owner, website and FAQs) is built by `make.py` from the `SITE` block and the visible FAQ, so the two always match. Add profile links to `googleUrl`, `profiles` and `ownerProfiles`.
 - Sitemap dates come from `src/lastmod.json`, which changes a page's date only when its built HTML changes.
 - `node tools/og_image.js` redraws `site/og.jpg`, the share image (serve `site/` on port 8765 first).
+- `src/pages/buyers.html` is the investor buyers-list form (`/buyers.html`, linked in the footers). It emails each signup through Web3Forms and first calls `functions/api/buyers.js`, a Cloudflare Pages Function that adds the buyer to Brevo. Its settings go in Cloudflare Pages > Settings > Variables and secrets: `BREVO_API_KEY`, `BREVO_LIST_ID`, `BREVO_DOI_TEMPLATE_ID`, `BREVO_NO_EMAIL_LIST_ID`. All are optional: without them the form still emails every signup.

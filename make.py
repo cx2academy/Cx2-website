@@ -3,7 +3,7 @@
   python3 make.py   ->  body.html        (preview page for Claude)
                         site/index.html  (the real website: Cloudflare Pages publishes the `site` folder)
                         site/privacy.html, site/terms.html  (from src/legal/)
-                        site/about.html, site/how-to-check-a-cash-home-buyer.html, site/404.html  (from src/pages/)
+                        site/about.html, site/how-to-check-a-cash-home-buyer.html, site/buyers.html, site/404.html  (from src/pages/)
                         site/robots.txt, site/sitemap.xml, site/_headers
 
 Edit your details in the SITE block near the bottom of src/page.html, then run this again.
@@ -200,8 +200,12 @@ def build_page(folder, name):
              "datePublished": "2026-11-10", "dateModified": LASTMOD.get(name + ".html", {}).get("date", "2026-11-10"),
              "author": {"@id": COOPER}, "publisher": {"@id": BIZ}, "isPartOf": {"@id": WEBSITE}},
             business_node(), person_node()])
-    elif name in ("privacy", "terms"):
+    elif name in ("privacy", "terms", "buyers"):
         extra = page_head(title, desc, canon)
+    if name == "buyers":   # the buyers-list form needs the Web3Forms key and the business phone
+        tel = re.sub(r"[^0-9]", "", SITE.get("phone", ""))
+        body = (body.replace("{{FORMKEY}}", esc(SITE.get("formKey", ""))).replace("{{TEL}}", tel)
+                    .replace("{{PHONE}}", esc(SITE.get("phone", ""))))
     out = (shell.replace("{{TITLE}}", title).replace("{{DESC}}", desc).replace("{{BODY}}", body.strip())
                 .replace("{{CANON}}", canon).replace("{{HEAD}}", extra))
     if name == "404":   # served at any missing path, so resolve links from the site root and keep it out of search
@@ -215,8 +219,8 @@ def build_page(folder, name):
 LASTMOD_FILE = os.path.join(here, "src/lastmod.json")
 LASTMOD = json.load(open(LASTMOD_FILE)) if os.path.exists(LASTMOD_FILE) else {}
 PAGES = [("legal", "privacy"), ("legal", "terms"), ("pages", "about"),
-         ("pages", "how-to-check-a-cash-home-buyer"), ("pages", "404")]
-SITEMAP = ["index.html", "about.html", "how-to-check-a-cash-home-buyer.html", "privacy.html", "terms.html"]
+         ("pages", "how-to-check-a-cash-home-buyer"), ("pages", "buyers"), ("pages", "404")]
+SITEMAP = ["index.html", "about.html", "how-to-check-a-cash-home-buyer.html", "buyers.html", "privacy.html", "terms.html"]
 today = datetime.date.today().isoformat()
 
 

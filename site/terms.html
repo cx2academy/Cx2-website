@@ -62,6 +62,77 @@ ol.checks h2{margin:4px 0 6px;font-size:1.2rem}
 .cta a.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:10px}
 .cta a.btn+a.btn{margin-left:10px;background:#fff;color:var(--navy)}
 @media (max-width:420px){.cta a.btn{display:block;text-align:center}.cta a.btn+a.btn{margin:10px 0 0}}
+/* buyers-list page: photo background, one white card, 3-step form with a progress line */
+main:has(.bhero){padding:0}
+main:has(.bhero)>.wrap{max-width:none;padding:0}
+.bhero{position:relative;min-height:calc(100vh - 71px);padding:48px 18px 64px;background:#1B3A5C url("buyers-bg.jpg") center 30%/cover no-repeat;isolation:isolate}
+.bhero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,35,87,.55),rgba(15,35,87,.25) 45%,rgba(15,35,87,.45))}
+@media (max-width:700px){.bhero{background-image:url("buyers-bg-1200.jpg");padding:30px 12px 40px}}
+.bhero-in{max-width:620px;margin:0 auto}
+.bhero h1{color:#fff;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.bhero .lead{color:#F1ECFF;text-align:center;margin:8px auto 26px;max-width:520px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.bcard{background:#fff;border-radius:22px;padding:28px 32px 26px;box-shadow:0 24px 60px rgba(10,8,30,.45),0 4px 14px rgba(10,8,30,.2)}
+@media (max-width:520px){.bcard{padding:22px 18px 20px;border-radius:18px}}
+.prog{--fill:0;list-style:none;margin:0 0 26px;padding:0;display:flex;justify-content:space-between;position:relative}
+.prog::before,.prog::after{content:"";position:absolute;top:17px;left:calc(100%/6);height:4px;border-radius:2px}
+.prog::before{right:calc(100%/6);background:var(--line)}
+.prog::after{width:calc((100% - 100%/3)*var(--fill));background:var(--orange);transition:width .35s ease}
+.prog li{flex:1;display:grid;justify-items:center;gap:6px;position:relative;z-index:1}
+.prog .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--line);color:var(--muted);font-weight:800;transition:background .25s,border-color .25s,color .25s}
+.prog .dot svg{display:none;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.prog .lbl{font-size:.8rem;font-weight:700;color:var(--muted)}
+.prog li.on .dot{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 0 0 5px rgba(191,74,8,.16)}
+.prog li.done .dot{background:var(--navy);border-color:var(--navy)}
+.prog li.done .dot b{display:none}
+.prog li.done .dot svg{display:block}
+.prog li.on .lbl,.prog li.done .lbl{color:var(--navy)}
+/* desktop: all steps share one grid cell, so the card keeps the tallest step's size and never jumps */
+@media (min-width:701px){.bform .steps{display:grid}.bform .step{grid-area:1/1}.bform .step[hidden]{display:block;visibility:hidden}}
+.bform h2{margin:0 0 4px;font-size:1.3rem;outline:0}
+.bform .sub{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+.bform label{display:grid;gap:5px;align-content:start;font-weight:700;font-size:.92rem;margin-bottom:12px}
+.bform label small,.bform .q small{font-weight:400;color:var(--muted);font-size:.85em}
+.bform input:not([type=checkbox]):not([type=radio]),.bform select{font:inherit;font-weight:400;font-size:1rem;width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.bform input:focus,.bform select:focus{border-color:var(--navy-3);outline:none;box-shadow:0 0 0 3px rgba(44,79,158,.18)}
+.bform [aria-invalid=true]{border-color:#B42318!important;box-shadow:0 0 0 3px rgba(180,35,24,.14)!important}
+.bform .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.bform .row2 label{margin-bottom:0}
+.bform .q{font-weight:700;font-size:.92rem;margin:14px 0 7px}
+.bform .mt{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips.grid3{display:grid;grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.chips.grid3{grid-template-columns:1fr 1fr}}
+.chips label{display:block;font-weight:600;font-size:.88rem;cursor:pointer;margin:0}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:block;height:100%;padding:7px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;line-height:1.25;transition:background .15s,border-color .15s}
+.chips span:hover{border-color:var(--navy-3)}
+.chips span small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips input:checked+span small{color:#DCE4F5}
+.chips input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.consents{display:grid;gap:10px;background:var(--bg-2);border-radius:12px;padding:14px 16px;margin-top:18px}
+.bform .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.8rem;line-height:1.45;color:var(--muted);margin:0}
+.consent input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--navy)}
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.err{background:#FEF3F2;color:#B42318;border-radius:10px;padding:10px 14px;font-weight:600;margin:14px 0 0}
+.nav{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.btn{display:inline-block;font:inherit;font-weight:800;font-size:1.02rem;padding:14px 26px;border-radius:10px;border:0;background:var(--orange);color:#fff;cursor:pointer;text-decoration:none;text-align:center}
+.btn.line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--line)}
+.nav .btn[type=submit]{min-width:150px}
+@media (max-width:520px){.nav .btn{flex:1}}
+.btn:disabled{opacity:.7;cursor:wait}
+.btn[hidden]{display:none}
+.fine{font-size:.76rem;color:var(--muted);line-height:1.5;margin:14px 0 0}
+.confirmed{background:var(--bg-2);border-radius:12px;padding:16px 18px;margin:0}
+.bthanks{outline:0;text-align:center}
+.credit{position:absolute;right:14px;bottom:10px;margin:0;font-size:.66rem;color:rgba(255,255,255,.7);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.credit a{color:inherit}
+.bcard.sent{display:flex;flex-direction:column}
+.bcard.sent .bthanks{margin:auto 0}
+.nw{white-space:nowrap}
+.bthanks .big{font-size:1.6rem;font-weight:900;color:var(--navy);margin:0 0 8px}
+.savecard{background:#FDF3EC;border:2px solid var(--orange);border-radius:14px;padding:18px;margin:18px 0}
+.savecard p{margin:0 0 12px}
 footer{background:#0F2357;color:#C3CEE8;font-size:.9rem}
 footer .wrap{padding-block:28px;max-width:1180px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:#fff}
@@ -74,7 +145,7 @@ footer a{color:#fff}
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap">
 <h1>Terms of Use</h1>
-<p class="eff">Effective November 6, 2026</p>
+<p class="eff">Effective November 6, 2026. Last updated December 14, 2026.</p>
 
 <p>These terms apply to your use of this website and our text messages. The website is run by Cx2 Homebuyers LLC ("Cx2," "we," "us"), a Texas company based in Houston. By using the site, you agree to these terms.</p>
 
@@ -89,8 +160,8 @@ footer a{color:#fff}
 
 <h2 id="sms">Text-message terms</h2>
 <ul>
-  <li><b>Program:</b> Cx2 Homebuyers property updates. We text you about your property, your offer request, and scheduling.</li>
-  <li><b>Consent:</b> we text you only if you agreed to receive texts. Agreeing is not required to get an offer or to sell to us.</li>
+  <li><b>Program:</b> Cx2 Homebuyers property updates. We text sellers about their property, their offer request, and scheduling. We text investors on our buyers list about deals that match the criteria they gave us.</li>
+  <li><b>Consent:</b> we text you only if you agreed to receive texts. Agreeing is not required to get an offer, to sell to us, or to join our buyers list.</li>
   <li><b>Frequency:</b> message frequency varies.</li>
   <li><b>Cost:</b> message and data rates may apply.</li>
   <li><b>Opt out:</b> reply <b>STOP</b> at any time. We'll send one message confirming you're unsubscribed and won't text you again unless you ask us to.</li>
@@ -116,6 +187,6 @@ footer a{color:#fff}
 </div></main>
 <footer><div class="wrap">
   <span>&copy; 2026 Cx2 Homebuyers LLC &middot; Houston, Texas &middot; <a href="tel:3465172534">(346) 517-2534</a> &middot; <a href="mailto:contact@cx2homebuyers.com">contact@cx2homebuyers.com</a></span>
-  <span><a href="about.html">About us</a> &middot; <a href="how-to-check-a-cash-home-buyer.html">How to check a cash buyer</a> &middot; <a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a></span>
+  <span><a href="about.html">About us</a> &middot; <a href="buyers.html">Investors: join our buyers list</a> &middot; <a href="how-to-check-a-cash-home-buyer.html">How to check a cash buyer</a> &middot; <a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a></span>
 </div></footer>
 </body></html>
