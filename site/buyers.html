@@ -62,37 +62,73 @@ ol.checks h2{margin:4px 0 6px;font-size:1.2rem}
 .cta a.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:10px}
 .cta a.btn+a.btn{margin-left:10px;background:#fff;color:var(--navy)}
 @media (max-width:420px){.cta a.btn{display:block;text-align:center}.cta a.btn+a.btn{margin:10px 0 0}}
-/* buyers-list form */
-.bform fieldset{border:0;margin:0 0 26px;padding:0}
-.bform legend{font-weight:800;color:var(--navy);font-size:1.2rem;margin:0 0 10px;padding:0}
-.bform legend small,.bform label small{font-weight:400;color:var(--muted);font-size:.85em}
-.bform label{display:grid;gap:5px;align-content:start;font-weight:700;font-size:.95rem}
-.bform input:not([type=checkbox]):not([type=radio]),.bform select{font:inherit;font-weight:400;font-size:1rem;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+/* buyers-list page: photo background, one white card, 3-step form with a progress line */
+main:has(.bhero){padding:0}
+main:has(.bhero)>.wrap{max-width:none;padding:0}
+.bhero{position:relative;min-height:calc(100vh - 71px);padding:48px 18px 64px;background:#2A2150 url("buyers-bg.jpg") center 40%/cover no-repeat;isolation:isolate}
+.bhero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,16,44,.30),rgba(18,16,44,.55))}
+@media (max-width:700px){.bhero{background-image:url("buyers-bg-1200.jpg");padding:30px 12px 40px}}
+.bhero-in{max-width:620px;margin:0 auto}
+.bhero h1{color:#fff;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.bhero .lead{color:#F1ECFF;text-align:center;margin:8px auto 26px;max-width:520px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.bcard{background:#fff;border-radius:22px;padding:28px 32px 26px;box-shadow:0 24px 60px rgba(10,8,30,.45),0 4px 14px rgba(10,8,30,.2)}
+@media (max-width:520px){.bcard{padding:22px 18px 20px;border-radius:18px}}
+.prog{--fill:0;list-style:none;margin:0 0 26px;padding:0;display:flex;justify-content:space-between;position:relative}
+.prog::before,.prog::after{content:"";position:absolute;top:17px;left:calc(100%/6);height:4px;border-radius:2px}
+.prog::before{right:calc(100%/6);background:var(--line)}
+.prog::after{width:calc((100% - 100%/3)*var(--fill));background:var(--orange);transition:width .35s ease}
+.prog li{flex:1;display:grid;justify-items:center;gap:6px;position:relative;z-index:1}
+.prog .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--line);color:var(--muted);font-weight:800;transition:background .25s,border-color .25s,color .25s}
+.prog .dot svg{display:none;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.prog .lbl{font-size:.8rem;font-weight:700;color:var(--muted)}
+.prog li.on .dot{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 0 0 5px rgba(191,74,8,.16)}
+.prog li.done .dot{background:var(--navy);border-color:var(--navy)}
+.prog li.done .dot b{display:none}
+.prog li.done .dot svg{display:block}
+.prog li.on .lbl,.prog li.done .lbl{color:var(--navy)}
+/* desktop: all steps share one grid cell, so the card keeps the tallest step's size and never jumps */
+@media (min-width:701px){.bform .steps{display:grid}.bform .step{grid-area:1/1}.bform .step[hidden]{display:block;visibility:hidden}}
+.bform h2{margin:0 0 4px;font-size:1.3rem;outline:0}
+.bform .sub{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+.bform label{display:grid;gap:5px;align-content:start;font-weight:700;font-size:.92rem;margin-bottom:12px}
+.bform label small,.bform .q small{font-weight:400;color:var(--muted);font-size:.85em}
+.bform input:not([type=checkbox]):not([type=radio]),.bform select{font:inherit;font-weight:400;font-size:1rem;width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .bform input:focus,.bform select:focus{border-color:var(--navy-3);outline:none;box-shadow:0 0 0 3px rgba(44,79,158,.18)}
 .bform [aria-invalid=true]{border-color:#B42318!important;box-shadow:0 0 0 3px rgba(180,35,24,.14)!important}
-.bform .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin-bottom:14px}
-@media (max-width:600px){.bform .row2{grid-template-columns:1fr}}
-.bform .q{font-weight:700;font-size:.95rem;margin:16px 0 8px}
-.bform .mt{margin-top:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:block;font-weight:600;font-size:.92rem;cursor:pointer}
+.bform .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.bform .row2 label{margin-bottom:0}
+.bform .q{font-weight:700;font-size:.92rem;margin:14px 0 7px}
+.bform .mt{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips.grid3{display:grid;grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.chips.grid3{grid-template-columns:1fr 1fr}}
+.chips label{display:block;font-weight:600;font-size:.88rem;cursor:pointer;margin:0}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
-.chips span{display:block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;line-height:1.3}
-.chips span small{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.chips span{display:block;height:100%;padding:7px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;line-height:1.25;transition:background .15s,border-color .15s}
+.chips span:hover{border-color:var(--navy-3)}
+.chips span small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
 .chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
 .chips input:checked+span small{color:#DCE4F5}
 .chips input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
-.consents{display:grid;gap:12px;background:var(--bg-2);border-radius:12px;padding:16px 18px!important}
-.consent{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:400!important;font-size:.85rem!important;line-height:1.45;color:var(--muted)}
+.consents{display:grid;gap:10px;background:var(--bg-2);border-radius:12px;padding:14px 16px;margin-top:18px}
+.bform .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.8rem;line-height:1.45;color:var(--muted);margin:0}
 .consent input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--navy)}
-.hp,.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.err{background:#FEF3F2;color:#B42318;border-radius:10px;padding:10px 14px;font-weight:600;margin:0 0 14px}
-.btn{display:inline-block;font:inherit;font-weight:800;font-size:1.05rem;padding:15px 26px;border-radius:10px;border:0;background:var(--orange);color:#fff;cursor:pointer;text-decoration:none}
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.err{background:#FEF3F2;color:#B42318;border-radius:10px;padding:10px 14px;font-weight:600;margin:14px 0 0}
+.nav{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.btn{display:inline-block;font:inherit;font-weight:800;font-size:1.02rem;padding:14px 26px;border-radius:10px;border:0;background:var(--orange);color:#fff;cursor:pointer;text-decoration:none;text-align:center}
+.btn.line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--line)}
+.nav .btn[type=submit]{min-width:150px}
+@media (max-width:520px){.nav .btn{flex:1}}
 .btn:disabled{opacity:.7;cursor:wait}
-.fine{font-size:.8rem;color:var(--muted);line-height:1.5}
-.bthanks{background:var(--bg-2);border-radius:16px;padding:26px;outline:0}
-.bthanks .big{font-size:1.5rem;font-weight:900;color:var(--navy);margin:0 0 8px}
-.savecard{background:#fff;border:2px solid var(--orange);border-radius:12px;padding:16px 18px;margin:16px 0}
+.fine{font-size:.76rem;color:var(--muted);line-height:1.5;margin:14px 0 0}
+.confirmed{background:var(--bg-2);border-radius:12px;padding:16px 18px;margin:0}
+.bthanks{outline:0;text-align:center}
+.bcard.sent{display:flex;flex-direction:column}
+.bcard.sent .bthanks{margin:auto 0}
+.nw{white-space:nowrap}
+.bthanks .big{font-size:1.6rem;font-weight:900;color:var(--navy);margin:0 0 8px}
+.savecard{background:#FDF3EC;border:2px solid var(--orange);border-radius:14px;padding:18px;margin:18px 0}
 .savecard p{margin:0 0 12px}
 footer{background:#0F2357;color:#C3CEE8;font-size:.9rem}
 footer .wrap{padding-block:28px;max-width:1180px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
@@ -105,127 +141,136 @@ footer a{color:#fff}
   <a class="back" href="index.html">Back to home</a>
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap">
+<section class="bhero">
+<div class="bhero-in">
 <h1>Join our Houston cash buyers list</h1>
-<p class="lead">Tell us what you buy and we'll only send you off-market deals that fit. It takes about a minute. Cooper calls every new buyer within 48 hours to confirm your criteria, so we never blast you with houses you'd never touch.</p>
+<p class="lead">Tell us what you buy and we'll only send you off-market deals that fit. It takes about a minute.</p>
 
-<p class="box" id="confirmed" hidden><b>Your email is confirmed.</b> You're set to get our deal emails. If Cooper hasn't called you yet, he will within 48 hours of when you signed up.</p>
+<div class="bcard">
+  <ol class="prog" id="prog" aria-label="Form progress">
+    <li data-s="1" class="on" aria-current="step"><span class="dot"><b>1</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lbl">Contact info</span></li>
+    <li data-s="2"><span class="dot"><b>2</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lbl">Buy box</span></li>
+    <li data-s="3"><span class="dot"><b>3</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lbl">How you buy</span></li>
+  </ol>
 
-<form class="bform" id="buyerForm" novalidate>
-  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <p class="confirmed" id="confirmed" hidden><b>Your email is confirmed.</b> You're set to get our deal emails. If Cooper hasn't called you yet, he will within 48 hours of when you signed up.</p>
 
-  <fieldset>
-    <legend>About you</legend>
-    <div class="row2">
+  <form class="bform" id="buyerForm" novalidate>
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <div class="steps">
+
+    <section class="step" data-step="1" aria-labelledby="h-s1">
+      <h2 id="h-s1" tabindex="-1">Your contact info</h2>
+      <p class="sub">Cooper calls every new buyer within 48 hours to confirm your criteria.</p>
       <label>Full name<input id="b-name" name="name" autocomplete="name" required></label>
       <label><span>Company or LLC <small>(optional)</small></span><input id="b-company" name="company" autocomplete="organization"></label>
-    </div>
-    <div class="row2">
       <label>Mobile phone<input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(713) 555-0123"></label>
       <label>Email<input id="b-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
-    </div>
-  </fieldset>
+    </section>
 
-  <fieldset>
-    <legend>Where do you buy? <small>(pick all that apply)</small></legend>
-    <div class="chips" data-group="areas">
-      <label><input type="checkbox" name="areas" value="Inside 610"><span>Inside 610</span></label>
-      <label><input type="checkbox" name="areas" value="North (Aldine, Greenspoint, Spring)"><span>North <small>Aldine, Greenspoint, Spring</small></span></label>
-      <label><input type="checkbox" name="areas" value="Northeast (Kashmere, Humble, Kingwood)"><span>Northeast <small>Kashmere, Humble, Kingwood</small></span></label>
-      <label><input type="checkbox" name="areas" value="Northwest (Acres Homes, Cypress, Tomball)"><span>Northwest <small>Acres Homes, Cypress, Tomball</small></span></label>
-      <label><input type="checkbox" name="areas" value="West (Spring Branch, Katy, Fulshear)"><span>West <small>Spring Branch, Katy, Fulshear</small></span></label>
-      <label><input type="checkbox" name="areas" value="Southwest (Alief, Sharpstown, Missouri City)"><span>Southwest <small>Alief, Sharpstown, Missouri City</small></span></label>
-      <label><input type="checkbox" name="areas" value="South (Sunnyside, South Park, Pearland)"><span>South <small>Sunnyside, South Park, Pearland</small></span></label>
-      <label><input type="checkbox" name="areas" value="Southeast (Pasadena, Deer Park, La Porte)"><span>Southeast <small>Pasadena, Deer Park, La Porte</small></span></label>
-      <label><input type="checkbox" name="areas" value="East (Baytown, Channelview, Dayton)"><span>East <small>Baytown, Channelview, Dayton</small></span></label>
-      <label><input type="checkbox" name="areas" value="Fort Bend (Sugar Land, Richmond, Rosenberg)"><span>Fort Bend <small>Sugar Land, Richmond, Rosenberg</small></span></label>
-      <label><input type="checkbox" name="areas" value="Montgomery (The Woodlands, Conroe)"><span>Montgomery <small>The Woodlands, Conroe</small></span></label>
-      <label><input type="checkbox" name="areas" value="Galveston and Brazoria (League City, Texas City, Alvin)"><span>Galveston and Brazoria <small>League City, Texas City, Alvin</small></span></label>
-    </div>
-    <label class="mt"><span>Specific zip codes <small>(optional)</small></span><input id="b-zips" name="zips" inputmode="numeric" placeholder="77016, 77028, 77506"></label>
-  </fieldset>
+    <section class="step" data-step="2" aria-labelledby="h-s2" hidden>
+      <h2 id="h-s2" tabindex="-1">Your buy box</h2>
+      <p class="q">Where do you buy? <small>(pick all that apply)</small></p>
+      <div class="chips grid3">
+        <label><input type="checkbox" name="areas" value="Inside 610"><span>Inside 610</span></label>
+        <label><input type="checkbox" name="areas" value="North (Aldine, Greenspoint, Spring)"><span>North <small>Aldine, Spring</small></span></label>
+        <label><input type="checkbox" name="areas" value="Northeast (Kashmere, Humble, Kingwood)"><span>Northeast <small>Humble, Kingwood</small></span></label>
+        <label><input type="checkbox" name="areas" value="Northwest (Acres Homes, Cypress, Tomball)"><span>Northwest <small>Cypress, Tomball</small></span></label>
+        <label><input type="checkbox" name="areas" value="West (Spring Branch, Katy, Fulshear)"><span>West <small>Spring Branch, Katy</small></span></label>
+        <label><input type="checkbox" name="areas" value="Southwest (Alief, Sharpstown, Missouri City)"><span>Southwest <small>Alief, Missouri City</small></span></label>
+        <label><input type="checkbox" name="areas" value="South (Sunnyside, South Park, Pearland)"><span>South <small>Sunnyside, Pearland</small></span></label>
+        <label><input type="checkbox" name="areas" value="Southeast (Pasadena, Deer Park, La Porte)"><span>Southeast <small>Pasadena, La Porte</small></span></label>
+        <label><input type="checkbox" name="areas" value="East (Baytown, Channelview, Dayton)"><span>East <small>Baytown, Channelview</small></span></label>
+        <label><input type="checkbox" name="areas" value="Fort Bend (Sugar Land, Richmond, Rosenberg)"><span>Fort Bend <small>Sugar Land, Richmond</small></span></label>
+        <label><input type="checkbox" name="areas" value="Montgomery (The Woodlands, Conroe)"><span>Montgomery <small>Woodlands, Conroe</small></span></label>
+        <label><input type="checkbox" name="areas" value="Galveston and Brazoria (League City, Texas City, Alvin)"><span>Galveston/Brazoria <small>League City, Alvin</small></span></label>
+      </div>
+      <label class="mt"><span>Specific zip codes <small>(optional)</small></span><input id="b-zips" name="zips" inputmode="numeric" placeholder="77016, 77028, 77506"></label>
+      <div class="row2 mt">
+        <label>Lowest price
+          <select id="b-min" name="price_min"><option value="">Any</option><option>$25,000</option><option>$50,000</option><option>$75,000</option><option>$100,000</option><option>$150,000</option><option>$200,000</option><option>$250,000</option><option>$300,000</option><option>$400,000</option></select>
+        </label>
+        <label>Highest price
+          <select id="b-max" name="price_max"><option value="">Any</option><option>$75,000</option><option>$100,000</option><option>$150,000</option><option>$200,000</option><option>$250,000</option><option>$300,000</option><option>$400,000</option><option>$500,000</option><option>$750,000+</option></select>
+        </label>
+      </div>
+      <p class="q">Property types</p>
+      <div class="chips">
+        <label><input type="checkbox" name="types" value="Single-family"><span>Single-family</span></label>
+        <label><input type="checkbox" name="types" value="2 to 4 units"><span>2 to 4 units</span></label>
+        <label><input type="checkbox" name="types" value="Townhome or condo"><span>Townhome or condo</span></label>
+        <label><input type="checkbox" name="types" value="Mobile home with land"><span>Mobile home with land</span></label>
+        <label><input type="checkbox" name="types" value="Lots and land"><span>Lots and land</span></label>
+      </div>
+      <p class="q">Rehab you'll take on</p>
+      <div class="chips">
+        <label><input type="checkbox" name="rehab" value="Light (paint, floors)"><span>Light</span></label>
+        <label><input type="checkbox" name="rehab" value="Medium (kitchen, baths)"><span>Medium</span></label>
+        <label><input type="checkbox" name="rehab" value="Full gut"><span>Full gut</span></label>
+        <label><input type="checkbox" name="rehab" value="Foundation or fire damage"><span>Foundation or fire</span></label>
+        <label><input type="checkbox" name="rehab" value="Tear-down"><span>Tear-down</span></label>
+      </div>
+    </section>
 
-  <fieldset>
-    <legend>Your buy box</legend>
-    <div class="row2">
-      <label>Lowest price
-        <select id="b-min" name="price_min"><option value="">Any</option><option>$25,000</option><option>$50,000</option><option>$75,000</option><option>$100,000</option><option>$150,000</option><option>$200,000</option><option>$250,000</option><option>$300,000</option><option>$400,000</option></select>
-      </label>
-      <label>Highest price
-        <select id="b-max" name="price_max"><option value="">Any</option><option>$75,000</option><option>$100,000</option><option>$150,000</option><option>$200,000</option><option>$250,000</option><option>$300,000</option><option>$400,000</option><option>$500,000</option><option>$750,000+</option></select>
-      </label>
-    </div>
-    <p class="q">Property types</p>
-    <div class="chips" data-group="types">
-      <label><input type="checkbox" name="types" value="Single-family"><span>Single-family</span></label>
-      <label><input type="checkbox" name="types" value="2 to 4 units"><span>2 to 4 units</span></label>
-      <label><input type="checkbox" name="types" value="Townhome or condo"><span>Townhome or condo</span></label>
-      <label><input type="checkbox" name="types" value="Mobile home with land"><span>Mobile home with land</span></label>
-      <label><input type="checkbox" name="types" value="Lots and land"><span>Lots and land</span></label>
-    </div>
-    <p class="q">Rehab you'll take on</p>
-    <div class="chips" data-group="rehab">
-      <label><input type="checkbox" name="rehab" value="Light (paint, floors)"><span>Light <small>paint, floors</small></span></label>
-      <label><input type="checkbox" name="rehab" value="Medium (kitchen, baths)"><span>Medium <small>kitchen, baths</small></span></label>
-      <label><input type="checkbox" name="rehab" value="Full gut"><span>Full gut</span></label>
-      <label><input type="checkbox" name="rehab" value="Foundation or fire damage"><span>Foundation or fire damage</span></label>
-      <label><input type="checkbox" name="rehab" value="Tear-down"><span>Tear-down</span></label>
-    </div>
-    <p class="q">Strategy</p>
-    <div class="chips" data-group="strategy">
-      <label><input type="checkbox" name="strategy" value="Flip"><span>Flip</span></label>
-      <label><input type="checkbox" name="strategy" value="Rental (buy and hold)"><span>Rental</span></label>
-      <label><input type="checkbox" name="strategy" value="BRRRR"><span>BRRRR</span></label>
-      <label><input type="checkbox" name="strategy" value="New construction"><span>New construction</span></label>
-      <label><input type="checkbox" name="strategy" value="Wholetail"><span>Wholetail</span></label>
-    </div>
-  </fieldset>
+    <section class="step" data-step="3" aria-labelledby="h-s3" hidden>
+      <h2 id="h-s3" tabindex="-1">How you buy</h2>
+      <p class="q">Strategy</p>
+      <div class="chips">
+        <label><input type="checkbox" name="strategy" value="Flip"><span>Flip</span></label>
+        <label><input type="checkbox" name="strategy" value="Rental (buy and hold)"><span>Rental</span></label>
+        <label><input type="checkbox" name="strategy" value="BRRRR"><span>BRRRR</span></label>
+        <label><input type="checkbox" name="strategy" value="New construction"><span>New construction</span></label>
+        <label><input type="checkbox" name="strategy" value="Wholetail"><span>Wholetail</span></label>
+      </div>
+      <p class="q">How fast can you close?</p>
+      <div class="chips">
+        <label><input type="radio" name="close" value="7 days or less"><span>7 days or less</span></label>
+        <label><input type="radio" name="close" value="14 days"><span>14 days</span></label>
+        <label><input type="radio" name="close" value="30 days"><span>30 days</span></label>
+        <label><input type="radio" name="close" value="Over 30 days"><span>Over 30 days</span></label>
+      </div>
+      <p class="q">How do you pay?</p>
+      <div class="chips">
+        <label><input type="radio" name="funding" value="Cash"><span>Cash</span></label>
+        <label><input type="radio" name="funding" value="Hard or private money"><span>Hard or private money</span></label>
+        <label><input type="radio" name="funding" value="Bank or DSCR loan"><span>Bank or DSCR loan</span></label>
+      </div>
+      <p class="q">Houses you bought in the last 12 months</p>
+      <div class="chips">
+        <label><input type="radio" name="purchases" value="0"><span>None yet</span></label>
+        <label><input type="radio" name="purchases" value="1 to 2"><span>1 to 2</span></label>
+        <label><input type="radio" name="purchases" value="3 to 5"><span>3 to 5</span></label>
+        <label><input type="radio" name="purchases" value="6 to 10"><span>6 to 10</span></label>
+        <label><input type="radio" name="purchases" value="11 or more"><span>11+</span></label>
+      </div>
+      <div class="consents">
+        <label class="consent"><input type="checkbox" id="b-ok-email" name="email_consent" value="yes"><span id="t-email">Email me deals that match my criteria and occasional Houston market updates. You can unsubscribe from any email.</span></label>
+        <label class="consent"><input type="checkbox" id="b-ok-sms" name="sms_consent" value="yes"><span id="t-sms">Text me deal alerts at this number. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to join the list.</span></label>
+      </div>
+      <p class="fine">By sending this, you agree that Cx2 Homebuyers may call you at this number about your criteria and our deals. You can ask us to stop at any time. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>. We market contracts, not listings: when we send a deal, we're selling our interest in a purchase contract, and we'll say so in writing.</p>
+    </section>
 
-  <fieldset>
-    <legend>How you close</legend>
-    <p class="q">How fast can you close?</p>
-    <div class="chips radio" data-group="close">
-      <label><input type="radio" name="close" value="7 days or less"><span>7 days or less</span></label>
-      <label><input type="radio" name="close" value="14 days"><span>14 days</span></label>
-      <label><input type="radio" name="close" value="30 days"><span>30 days</span></label>
-      <label><input type="radio" name="close" value="Over 30 days"><span>Over 30 days</span></label>
     </div>
-    <p class="q">How do you pay?</p>
-    <div class="chips radio" data-group="funding">
-      <label><input type="radio" name="funding" value="Cash"><span>Cash</span></label>
-      <label><input type="radio" name="funding" value="Hard or private money"><span>Hard or private money</span></label>
-      <label><input type="radio" name="funding" value="Bank or DSCR loan"><span>Bank or DSCR loan</span></label>
+    <p class="err" id="b-err" role="alert" hidden></p>
+    <div class="nav">
+      <button class="btn line" type="button" id="b-back" hidden>Back</button>
+      <button class="btn" type="submit" id="b-send">Next</button>
     </div>
-    <p class="q">Houses you bought in the last 12 months</p>
-    <div class="chips radio" data-group="purchases">
-      <label><input type="radio" name="purchases" value="0"><span>None yet</span></label>
-      <label><input type="radio" name="purchases" value="1 to 2"><span>1 to 2</span></label>
-      <label><input type="radio" name="purchases" value="3 to 5"><span>3 to 5</span></label>
-      <label><input type="radio" name="purchases" value="6 to 10"><span>6 to 10</span></label>
-      <label><input type="radio" name="purchases" value="11 or more"><span>11 or more</span></label>
+  </form>
+
+  <div class="bthanks" id="buyerThanks" tabindex="-1" hidden>
+    <p class="big">You're almost on the list</p>
+    <p>Thanks, <span id="thx-name">there</span>. <b>Cooper will call you within the next 48 hours</b> to confirm your criteria and add you to the list.</p>
+    <div class="savecard">
+      <p><b>Save our number now</b> so you know it's us when we call. Add <b class="nw">(346) 517-2534</b> to your contacts as <b class="nw">Cx2 Home Buyers</b>.</p>
+      <a class="btn" id="vcard" href="#" download="Cx2-Home-Buyers.vcf">Save to my contacts</a>
     </div>
-  </fieldset>
-
-  <fieldset class="consents">
-    <legend class="sr">Your permission</legend>
-    <label class="consent"><input type="checkbox" id="b-ok-email" name="email_consent" value="yes"><span id="t-email">Email me deals that match my criteria and occasional Houston market updates. You can unsubscribe from any email.</span></label>
-    <label class="consent"><input type="checkbox" id="b-ok-sms" name="sms_consent" value="yes"><span id="t-sms">Text me deal alerts at this number. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to join the list.</span></label>
-  </fieldset>
-
-  <p class="err" id="b-err" role="alert" hidden></p>
-  <button class="btn" type="submit" id="b-send">Add me to the buyers list</button>
-  <p class="fine">By sending this, you agree that Cx2 Homebuyers may call you at this number about your criteria and our deals. You can ask us to stop at any time. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>. We market contracts, not listings: when we send a deal, we're selling our interest in a purchase contract, and we'll say so in writing.</p>
-</form>
-
-<div class="bthanks" id="buyerThanks" tabindex="-1" hidden>
-  <p class="big">You're almost on the list</p>
-  <p>Thanks, <span id="thx-name">there</span>. <b>Cooper will call you within the next 48 hours</b> to confirm your criteria and add you to the list.</p>
-  <div class="savecard">
-    <p><b>Save our number now</b> so you know it's us when we call. Add <b>(346) 517-2534</b> to your contacts as <b>Cx2 Home Buyers</b>.</p>
-    <a class="btn" id="vcard" href="#" download="Cx2-Home-Buyers.vcf">Save to my contacts</a>
+    <p id="thx-email" hidden>We also sent a confirmation link to <b id="thx-addr"></b>. Click it so our deal emails reach you, and check your spam folder if you don't see it.</p>
+    <p class="fine">Can't wait for the call? Call or text <a href="tel:3465172534">(346) 517-2534</a>.</p>
   </div>
-  <p id="thx-email" hidden>We also sent a confirmation link to <b id="thx-addr"></b>. Click it so our deal emails reach you, and check your spam folder if you don't see it.</p>
-  <p class="fine">Can't wait for the call? Call or text <a href="tel:3465172534">(346) 517-2534</a>.</p>
 </div>
+</div>
+</section>
 
 <script>
 (function(){
@@ -240,18 +285,40 @@ footer a{color:#fff}
     var v=["BEGIN:VCARD","VERSION:3.0","N:;Cx2 Home Buyers;;;","FN:Cx2 Home Buyers","ORG:Cx2 Homebuyers LLC","TEL;TYPE=WORK,VOICE:+1"+TEL,"EMAIL;TYPE=WORK:contact@cx2homebuyers.com","URL:https://cx2homebuyers.com","NOTE:Houston off-market deals. Owner: Cooper.","END:VCARD"].join("\r\n");
     return URL.createObjectURL(new Blob([v],{type:"text/vcard"}));
   }
-  if(/[?&]confirmed=1/.test(location.search)){document.getElementById("confirmed").hidden=false;f.hidden=true;}
+  var steps=[].slice.call(f.querySelectorAll(".step")), dots=[].slice.call(document.querySelectorAll("#prog li"));
+  var back=document.getElementById("b-back"), cur=1;
+  function progress(n){   // n = 1..3 is the current step; 4 = sent (all done)
+    var prog=document.getElementById("prog");prog.style.setProperty("--fill",Math.min(n-1,2)/2);
+    dots.forEach(function(li,i){var s=i+1;li.className=s<n?"done":s===n?"on":"";if(s===n)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current");});
+  }
+  function go(n){
+    cur=n;steps.forEach(function(s,i){s.hidden=i+1!==n;});
+    back.hidden=n===1;send.textContent=n===3?"Add me to the buyers list":"Next";
+    progress(n);show("");
+    var h=document.getElementById("h-s"+n);if(h)h.focus({preventScroll:true});
+    var card=document.querySelector(".bcard");if(card.getBoundingClientRect().top<0)card.scrollIntoView({behavior:"smooth"});
+  }
+  back.addEventListener("click",function(){go(cur-1);});
+  function stepProblem(n){
+    var p;
+    if(n===1){
+      if(F.name.value.trim().split(/\s+/).length<2)return ["Please enter your first and last name.",F.name];
+      if((p=phoneProblem(F.phone.value)))return [p,F.phone];
+      if((p=emailProblem(F.email.value)))return [p,F.email];
+    }
+    if(n===2&&!picked("areas").length&&!F.zips.value.trim())return ["Pick at least one area, or type the zip codes you buy in.",f.querySelector('input[name="areas"]')];
+    return null;
+  }
+  if(/[?&]confirmed=1/.test(location.search)){document.getElementById("confirmed").hidden=false;f.hidden=true;progress(4);}
   f.addEventListener("input",function(e){if(e.target.getAttribute("aria-invalid"))e.target.removeAttribute("aria-invalid");});
 
   f.addEventListener("submit",function(e){
     e.preventDefault();
     if(F.botcheck.checked)return;
-    var name=F.name.value.trim(), phone=F.phone.value.trim(), email=F.email.value.trim().toLowerCase(), p;
-    if(name.split(/\s+/).length<2)return show("Please enter your first and last name.",F.name);
-    if((p=phoneProblem(phone)))return show(p,F.phone);
-    if((p=emailProblem(email)))return show(p,F.email);
-    if(!picked("areas").length&&!F.zips.value.trim())return show("Pick at least one area, or type the zip codes you buy in.",f.querySelector('input[name="areas"]'));
-    show("");
+    var bad=stepProblem(cur);if(bad)return show(bad[0],bad[1]);
+    if(cur<3)return go(cur+1);
+    var name=F.name.value.trim(), phone=F.phone.value.trim(), email=F.email.value.trim().toLowerCase();
+    show("");back.disabled=true;
     var d=digits(phone), now=new Date().toISOString();
     var data={
       name:name, company:F.company.value.trim(), phone:"+1"+d, email:email,
@@ -270,7 +337,7 @@ footer a{color:#fff}
       .then(function(r){return r.json().catch(function(){return {ok:true,checks:{server:"unavailable"}};}).then(function(j){return j;});},
             function(){return {ok:true,checks:{server:"unavailable"}};})
       .then(function(res){
-        if(!res.ok){send.disabled=false;send.textContent="Add me to the buyers list";return show(res.message||"Please check your details.",res.field?F[res.field]:null);}
+        if(!res.ok){send.disabled=false;back.disabled=false;send.textContent="Add me to the buyers list";if(res.field)go(1);return show(res.message||"Please check your details.",res.field?F[res.field]:null);}
         // 2) email the submission to Cx2 (Web3Forms), with the check results and the consent record
         var fd=new FormData();
         fd.append("access_key",KEY);fd.append("subject","New cash buyer: "+name);fd.append("from_name","Cx2 buyers list form");
@@ -278,11 +345,13 @@ footer a{color:#fff}
         Object.keys(data).forEach(function(k){var v=data[k];fd.append(k,Array.isArray(v)?v.join("; "):String(v));});
         var c=res.checks||{};if(c.crm)fd.append("crm",c.crm);
         return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fd}).catch(function(){}).then(function(){
-          f.hidden=true;var t=document.getElementById("buyerThanks");t.hidden=false;
+          var card=document.querySelector(".bcard");if(innerWidth>700)card.style.minHeight=card.offsetHeight+"px";
+          f.hidden=true;progress(4);card.classList.add("sent");var t=document.getElementById("buyerThanks");t.hidden=false;
           document.getElementById("thx-name").textContent=name.split(/\s+/)[0];
           if(data.email_consent&&c.crm==="confirmation email sent"){document.getElementById("thx-addr").textContent=email;document.getElementById("thx-email").hidden=false;}
           document.getElementById("vcard").href=vcard();
-          t.focus();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-24});
+          t.focus({preventScroll:true});
+          var top=card.getBoundingClientRect().top;if(top<0)window.scrollTo({top:scrollY+top-16,behavior:"smooth"});
         });
       });
   });
