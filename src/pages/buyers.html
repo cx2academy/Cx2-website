@@ -1,0 +1,205 @@
+<!--TITLE:Join Our Houston Cash Buyers List-->
+<!--DESC:Investors buying in Greater Houston: tell Cx2 Homebuyers your buy box in under a minute and get off-market deals that match it. Free, and you can leave any time.-->
+<h1>Join our Houston cash buyers list</h1>
+<p class="lead">Tell us what you buy and we'll only send you off-market deals that fit. It takes about a minute. Cooper calls every new buyer within 48 hours to confirm your criteria, so we never blast you with houses you'd never touch.</p>
+
+<p class="box" id="confirmed" hidden><b>Your email is confirmed.</b> You're set to get our deal emails. If Cooper hasn't called you yet, he will within 48 hours of when you signed up.</p>
+
+<form class="bform" id="buyerForm" novalidate>
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+
+  <fieldset>
+    <legend>About you</legend>
+    <div class="row2">
+      <label>Full name<input id="b-name" name="name" autocomplete="name" required></label>
+      <label><span>Company or LLC <small>(optional)</small></span><input id="b-company" name="company" autocomplete="organization"></label>
+    </div>
+    <div class="row2">
+      <label>Mobile phone<input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(713) 555-0123"><small class="hint">Your own cell, please. App and burner numbers (Google Voice, TextNow and similar) can't be accepted.</small></label>
+      <label>Email<input id="b-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Where do you buy? <small>(pick all that apply)</small></legend>
+    <div class="chips" data-group="areas">
+      <label><input type="checkbox" name="areas" value="Inside 610"><span>Inside 610</span></label>
+      <label><input type="checkbox" name="areas" value="North (Aldine, Greenspoint, Spring)"><span>North <small>Aldine, Greenspoint, Spring</small></span></label>
+      <label><input type="checkbox" name="areas" value="Northeast (Kashmere, Humble, Kingwood)"><span>Northeast <small>Kashmere, Humble, Kingwood</small></span></label>
+      <label><input type="checkbox" name="areas" value="Northwest (Acres Homes, Cypress, Tomball)"><span>Northwest <small>Acres Homes, Cypress, Tomball</small></span></label>
+      <label><input type="checkbox" name="areas" value="West (Spring Branch, Katy, Fulshear)"><span>West <small>Spring Branch, Katy, Fulshear</small></span></label>
+      <label><input type="checkbox" name="areas" value="Southwest (Alief, Sharpstown, Missouri City)"><span>Southwest <small>Alief, Sharpstown, Missouri City</small></span></label>
+      <label><input type="checkbox" name="areas" value="South (Sunnyside, South Park, Pearland)"><span>South <small>Sunnyside, South Park, Pearland</small></span></label>
+      <label><input type="checkbox" name="areas" value="Southeast (Pasadena, Deer Park, La Porte)"><span>Southeast <small>Pasadena, Deer Park, La Porte</small></span></label>
+      <label><input type="checkbox" name="areas" value="East (Baytown, Channelview, Dayton)"><span>East <small>Baytown, Channelview, Dayton</small></span></label>
+      <label><input type="checkbox" name="areas" value="Fort Bend (Sugar Land, Richmond, Rosenberg)"><span>Fort Bend <small>Sugar Land, Richmond, Rosenberg</small></span></label>
+      <label><input type="checkbox" name="areas" value="Montgomery (The Woodlands, Conroe)"><span>Montgomery <small>The Woodlands, Conroe</small></span></label>
+      <label><input type="checkbox" name="areas" value="Galveston and Brazoria (League City, Texas City, Alvin)"><span>Galveston and Brazoria <small>League City, Texas City, Alvin</small></span></label>
+    </div>
+    <label class="mt"><span>Specific zip codes <small>(optional)</small></span><input id="b-zips" name="zips" inputmode="numeric" placeholder="77016, 77028, 77506"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Your buy box</legend>
+    <div class="row2">
+      <label>Lowest price
+        <select id="b-min" name="price_min"><option value="">Any</option><option>$25,000</option><option>$50,000</option><option>$75,000</option><option>$100,000</option><option>$150,000</option><option>$200,000</option><option>$250,000</option><option>$300,000</option><option>$400,000</option></select>
+      </label>
+      <label>Highest price
+        <select id="b-max" name="price_max"><option value="">Any</option><option>$75,000</option><option>$100,000</option><option>$150,000</option><option>$200,000</option><option>$250,000</option><option>$300,000</option><option>$400,000</option><option>$500,000</option><option>$750,000+</option></select>
+      </label>
+    </div>
+    <p class="q">Property types</p>
+    <div class="chips" data-group="types">
+      <label><input type="checkbox" name="types" value="Single-family"><span>Single-family</span></label>
+      <label><input type="checkbox" name="types" value="2 to 4 units"><span>2 to 4 units</span></label>
+      <label><input type="checkbox" name="types" value="Townhome or condo"><span>Townhome or condo</span></label>
+      <label><input type="checkbox" name="types" value="Mobile home with land"><span>Mobile home with land</span></label>
+      <label><input type="checkbox" name="types" value="Lots and land"><span>Lots and land</span></label>
+    </div>
+    <p class="q">Rehab you'll take on</p>
+    <div class="chips" data-group="rehab">
+      <label><input type="checkbox" name="rehab" value="Light (paint, floors)"><span>Light <small>paint, floors</small></span></label>
+      <label><input type="checkbox" name="rehab" value="Medium (kitchen, baths)"><span>Medium <small>kitchen, baths</small></span></label>
+      <label><input type="checkbox" name="rehab" value="Full gut"><span>Full gut</span></label>
+      <label><input type="checkbox" name="rehab" value="Foundation or fire damage"><span>Foundation or fire damage</span></label>
+      <label><input type="checkbox" name="rehab" value="Tear-down"><span>Tear-down</span></label>
+    </div>
+    <p class="q">Strategy</p>
+    <div class="chips" data-group="strategy">
+      <label><input type="checkbox" name="strategy" value="Flip"><span>Flip</span></label>
+      <label><input type="checkbox" name="strategy" value="Rental (buy and hold)"><span>Rental</span></label>
+      <label><input type="checkbox" name="strategy" value="BRRRR"><span>BRRRR</span></label>
+      <label><input type="checkbox" name="strategy" value="New construction"><span>New construction</span></label>
+      <label><input type="checkbox" name="strategy" value="Wholetail"><span>Wholetail</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>How you close</legend>
+    <p class="q">How fast can you close?</p>
+    <div class="chips radio" data-group="close">
+      <label><input type="radio" name="close" value="7 days or less"><span>7 days or less</span></label>
+      <label><input type="radio" name="close" value="14 days"><span>14 days</span></label>
+      <label><input type="radio" name="close" value="30 days"><span>30 days</span></label>
+      <label><input type="radio" name="close" value="Over 30 days"><span>Over 30 days</span></label>
+    </div>
+    <p class="q">How do you pay?</p>
+    <div class="chips radio" data-group="funding">
+      <label><input type="radio" name="funding" value="Cash"><span>Cash</span></label>
+      <label><input type="radio" name="funding" value="Hard or private money"><span>Hard or private money</span></label>
+      <label><input type="radio" name="funding" value="Bank or DSCR loan"><span>Bank or DSCR loan</span></label>
+    </div>
+    <p class="q">Houses you bought in the last 12 months</p>
+    <div class="chips radio" data-group="purchases">
+      <label><input type="radio" name="purchases" value="0"><span>None yet</span></label>
+      <label><input type="radio" name="purchases" value="1 to 2"><span>1 to 2</span></label>
+      <label><input type="radio" name="purchases" value="3 to 5"><span>3 to 5</span></label>
+      <label><input type="radio" name="purchases" value="6 to 10"><span>6 to 10</span></label>
+      <label><input type="radio" name="purchases" value="11 or more"><span>11 or more</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="consents">
+    <legend class="sr">Your permission</legend>
+    <label class="consent"><input type="checkbox" id="b-ok-email" name="email_consent" value="yes"><span id="t-email">Email me deals that match my criteria and occasional Houston market updates. You can unsubscribe from any email.</span></label>
+    <label class="consent"><input type="checkbox" id="b-ok-sms" name="sms_consent" value="yes"><span id="t-sms">Text me deal alerts at this number. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to join the list.</span></label>
+  </fieldset>
+
+  <p class="err" id="b-err" role="alert" hidden></p>
+  <button class="btn" type="submit" id="b-send">Add me to the buyers list</button>
+  <p class="fine">By sending this, you agree that Cx2 Homebuyers may call you at this number about your criteria and our deals. You can ask us to stop at any time. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>. We market contracts, not listings: when we send a deal, we're selling our interest in a purchase contract, and we'll say so in writing.</p>
+</form>
+
+<div class="bthanks" id="buyerThanks" tabindex="-1" hidden>
+  <p class="big">You're almost on the list</p>
+  <p>Thanks, <span id="thx-name">there</span>. <b>Cooper will call you within the next 48 hours</b> to confirm your criteria and add you to the list.</p>
+  <div class="savecard">
+    <p><b>Save our number now</b> so you know it's us when we call. Add <b>{{PHONE}}</b> to your contacts as <b>Cx2 Home Buyers</b>.</p>
+    <a class="btn" id="vcard" href="#" download="Cx2-Home-Buyers.vcf">Save to my contacts</a>
+  </div>
+  <p id="thx-email" hidden>We also sent a confirmation link to <b id="thx-addr"></b>. Click it so our deal emails reach you, and check your spam folder if you don't see it.</p>
+  <p class="fine">Can't wait for the call? Call or text <a href="tel:{{TEL}}">{{PHONE}}</a>.</p>
+</div>
+
+<script>
+(function(){
+  var KEY="{{FORMKEY}}", PHONE="{{PHONE}}", TEL="{{TEL}}";
+  var f=document.getElementById("buyerForm"), F=f.elements, err=document.getElementById("b-err"), send=document.getElementById("b-send");
+  var TOLLFREE=["800","833","844","855","866","877","888","900"];
+  var DISPOSABLE=["mailinator.com","guerrillamail.com","guerrillamail.net","sharklasers.com","grr.la","10minutemail.com","10minutemail.net","temp-mail.org","temp-mail.io","tempmail.com","tempmailo.com","yopmail.com","yopmail.net","trashmail.com","getnada.com","nada.email","dispostable.com","maildrop.cc","throwawaymail.com","fakeinbox.com","emailondeck.com","mohmal.com","tempr.email","mytemp.email","burnermail.io","mailnesia.com","1secmail.com","1secmail.net","tempail.com","inboxkitten.com","moakt.com","emailfake.com","mail.tm","mail.gw","dropmail.me","20minutemail.com","discard.email","harakirimail.com","getairmail.com","spam4.me","mintemail.com","mailpoof.com","tmpmail.org","tmpmail.net"];
+  var TYPOS={"gmial.com":"gmail.com","gmai.com":"gmail.com","gmal.com":"gmail.com","gamil.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gnail.com":"gmail.com","yaho.com":"yahoo.com","yahoo.co":"yahoo.com","yahooo.com":"yahoo.com","hotmial.com":"hotmail.com","hotmail.co":"hotmail.com","outlok.com":"outlook.com","outlook.co":"outlook.com","iclod.com":"icloud.com","icloud.co":"icloud.com","aol.co":"aol.com"};
+
+  function digits(v){var d=v.replace(/\D/g,"");if(d.length===11&&d[0]==="1")d=d.slice(1);return d;}
+  function phoneProblem(v){
+    var d=digits(v);
+    if(d.length!==10)return "Enter a 10-digit US phone number.";
+    var a=d.slice(0,3), x=d.slice(3,6);
+    if(/^[01]/.test(a)||/^[01]/.test(x)||/11$/.test(a)||/11$/.test(x))return "That isn't a real US phone number. Please check it.";
+    if(TOLLFREE.indexOf(a)>-1)return "Please use your own cell, not a toll-free number.";
+    if(x==="555"&&/^01/.test(d.slice(6)))return "That's a placeholder number. Please enter your real cell.";
+    if(/^(\d)\1+$/.test(d)||d==="1234567890"||/^\d{3}(1234567|0000000)$/.test(d))return "That doesn't look like a real number. Please check it.";
+    return "";
+  }
+  function emailProblem(v){
+    v=v.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v))return "Enter a full email address, like you@company.com.";
+    var dom=v.split("@")[1];
+    if(TYPOS[dom])return "Did you mean @"+TYPOS[dom]+"? Please fix the email.";
+    if(DISPOSABLE.indexOf(dom)>-1)return "Temporary email addresses can't be used. Please use the email you check.";
+    return "";
+  }
+  function picked(name){return [].map.call(f.querySelectorAll('input[name="'+name+'"]:checked'),function(i){return i.value;});}
+  function show(msg,el){err.textContent=msg;err.hidden=!msg;if(el){el.setAttribute("aria-invalid","true");el.focus();}}
+  function vcard(){
+    var v=["BEGIN:VCARD","VERSION:3.0","N:;Cx2 Home Buyers;;;","FN:Cx2 Home Buyers","ORG:Cx2 Homebuyers LLC","TEL;TYPE=WORK,VOICE:+1"+TEL,"EMAIL;TYPE=WORK:contact@cx2homebuyers.com","URL:https://cx2homebuyers.com","NOTE:Houston off-market deals. Owner: Cooper.","END:VCARD"].join("\r\n");
+    return URL.createObjectURL(new Blob([v],{type:"text/vcard"}));
+  }
+  if(/[?&]confirmed=1/.test(location.search)){document.getElementById("confirmed").hidden=false;f.hidden=true;}
+  f.addEventListener("input",function(e){if(e.target.getAttribute("aria-invalid"))e.target.removeAttribute("aria-invalid");});
+
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(F.botcheck.checked)return;
+    var name=F.name.value.trim(), phone=F.phone.value.trim(), email=F.email.value.trim().toLowerCase(), p;
+    if(name.split(/\s+/).length<2)return show("Please enter your first and last name.",F.name);
+    if((p=phoneProblem(phone)))return show(p,F.phone);
+    if((p=emailProblem(email)))return show(p,F.email);
+    if(!picked("areas").length&&!F.zips.value.trim())return show("Pick at least one area, or type the zip codes you buy in.",f.querySelector('input[name="areas"]'));
+    show("");
+    var d=digits(phone), now=new Date().toISOString();
+    var data={
+      name:name, company:F.company.value.trim(), phone:"+1"+d, email:email,
+      areas:picked("areas"), zips:F.zips.value.trim(), price_min:F.price_min.value, price_max:F.price_max.value,
+      types:picked("types"), rehab:picked("rehab"), strategy:picked("strategy"),
+      close:(picked("close")[0]||""), funding:(picked("funding")[0]||""), purchases:(picked("purchases")[0]||""),
+      email_consent:F.email_consent.checked, sms_consent:F.sms_consent.checked,
+      consent_email_text:F.email_consent.checked?document.getElementById("t-email").textContent:"",
+      consent_sms_text:F.sms_consent.checked?document.getElementById("t-sms").textContent:"",
+      consent_at:now, page_url:location.href
+    };
+    send.disabled=true;send.textContent="Checking your details...";
+
+    // 1) check the email and phone on our server (real mailbox domain, not an app or burner number) and add to the CRM
+    fetch("/api/buyers",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {ok:true,checks:{server:"unavailable"}};}).then(function(j){return j;});},
+            function(){return {ok:true,checks:{server:"unavailable"}};})
+      .then(function(res){
+        if(!res.ok){send.disabled=false;send.textContent="Add me to the buyers list";return show(res.message||"Please check your details.",res.field?F[res.field]:null);}
+        // 2) email the submission to Cx2 (Web3Forms), with the check results and the consent record
+        var fd=new FormData();
+        fd.append("access_key",KEY);fd.append("subject","New cash buyer: "+name);fd.append("from_name","Cx2 buyers list form");
+        fd.append("replyto",email);
+        Object.keys(data).forEach(function(k){var v=data[k];fd.append(k,Array.isArray(v)?v.join("; "):String(v));});
+        var c=res.checks||{};fd.append("checks","email: "+(c.email||"format only")+" | phone: "+(c.phone||"format only")+(c.crm?" | CRM: "+c.crm:""));
+        return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fd}).catch(function(){}).then(function(){
+          f.hidden=true;var t=document.getElementById("buyerThanks");t.hidden=false;
+          document.getElementById("thx-name").textContent=name.split(/\s+/)[0];
+          if(data.email_consent&&c.crm==="confirmation email sent"){document.getElementById("thx-addr").textContent=email;document.getElementById("thx-email").hidden=false;}
+          document.getElementById("vcard").href=vcard();
+          t.focus();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-24});
+        });
+      });
+  });
+})();
+</script>

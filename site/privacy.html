@@ -62,6 +62,39 @@ ol.checks h2{margin:4px 0 6px;font-size:1.2rem}
 .cta a.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:10px}
 .cta a.btn+a.btn{margin-left:10px;background:#fff;color:var(--navy)}
 @media (max-width:420px){.cta a.btn{display:block;text-align:center}.cta a.btn+a.btn{margin:10px 0 0}}
+/* buyers-list form */
+.bform fieldset{border:0;margin:0 0 26px;padding:0}
+.bform legend{font-weight:800;color:var(--navy);font-size:1.2rem;margin:0 0 10px;padding:0}
+.bform legend small,.bform label small{font-weight:400;color:var(--muted);font-size:.85em}
+.bform label{display:grid;gap:5px;align-content:start;font-weight:700;font-size:.95rem}
+.bform input:not([type=checkbox]):not([type=radio]),.bform select{font:inherit;font-weight:400;font-size:1rem;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.bform input:focus,.bform select:focus{border-color:var(--navy-3);outline:none;box-shadow:0 0 0 3px rgba(44,79,158,.18)}
+.bform [aria-invalid=true]{border-color:#B42318!important;box-shadow:0 0 0 3px rgba(180,35,24,.14)!important}
+.bform .hint{font-weight:400;color:var(--muted);font-size:.8rem;line-height:1.4}
+.bform .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin-bottom:14px}
+@media (max-width:600px){.bform .row2{grid-template-columns:1fr}}
+.bform .q{font-weight:700;font-size:.95rem;margin:16px 0 8px}
+.bform .mt{margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:block;font-weight:600;font-size:.92rem;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;line-height:1.3}
+.chips span small{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips input:checked+span small{color:#DCE4F5}
+.chips input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.consents{display:grid;gap:12px;background:var(--bg-2);border-radius:12px;padding:16px 18px!important}
+.consent{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:400!important;font-size:.85rem!important;line-height:1.45;color:var(--muted)}
+.consent input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--navy)}
+.hp,.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.err{background:#FEF3F2;color:#B42318;border-radius:10px;padding:10px 14px;font-weight:600;margin:0 0 14px}
+.btn{display:inline-block;font:inherit;font-weight:800;font-size:1.05rem;padding:15px 26px;border-radius:10px;border:0;background:var(--orange);color:#fff;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.7;cursor:wait}
+.fine{font-size:.8rem;color:var(--muted);line-height:1.5}
+.bthanks{background:var(--bg-2);border-radius:16px;padding:26px;outline:0}
+.bthanks .big{font-size:1.5rem;font-weight:900;color:var(--navy);margin:0 0 8px}
+.savecard{background:#fff;border:2px solid var(--orange);border-radius:12px;padding:16px 18px;margin:16px 0}
+.savecard p{margin:0 0 12px}
 footer{background:#0F2357;color:#C3CEE8;font-size:.9rem}
 footer .wrap{padding-block:28px;max-width:1180px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:#fff}
@@ -74,13 +107,14 @@ footer a{color:#fff}
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap">
 <h1>Privacy Policy</h1>
-<p class="eff">Effective November 6, 2026. Last updated November 10, 2026.</p>
+<p class="eff">Effective November 6, 2026. Last updated December 14, 2026.</p>
 
 <p>This policy explains what information Cx2 Homebuyers LLC ("Cx2," "we," "us") collects through this website, by phone and by text message, and how we use it. Cx2 Homebuyers LLC is a Texas company based in Houston. You can reach us at <a href="tel:3465172534">(346) 517-2534</a> or <a href="mailto:contact@cx2homebuyers.com">contact@cx2homebuyers.com</a>.</p>
 
 <h2>Information we collect</h2>
 <ul>
   <li><b>What you give us:</b> your property address, name, phone number, email, when you'd like to sell, the condition of the house, and anything else you tell us on the phone, by text or in person.</li>
+  <li><b>If you're an investor on our buyers list:</b> your name, company, phone, email, the areas, prices and property types you buy, how you close, how many houses you've bought recently, and the permissions you gave us, with the date, the page and the exact wording you agreed to.</li>
   <li><b>Public records:</b> if we contacted you first, we found your property through public sources, such as county appraisal district records, and data services that compile contact details from public sources.</li>
   <li><b>Basic technical data:</b> our hosting provider automatically logs standard information, such as your IP address and browser type, to keep the site running and secure. This website does not use cookies, analytics or advertising trackers.</li>
 </ul>
@@ -90,6 +124,7 @@ footer a{color:#fff}
   <li>To respond to your request and contact you about selling your property</li>
   <li>To evaluate your property and prepare an offer</li>
   <li>To complete a sale if you choose to sign a contract</li>
+  <li>If you joined our buyers list: to confirm your criteria by phone and send you deals that match them, by email or text only if you agreed to it</li>
   <li>To keep business, tax and legal records</li>
 </ul>
 
@@ -98,7 +133,7 @@ footer a{color:#fff}
 <ul>
   <li>With the title company handling a sale</li>
   <li>With a buyer we may assign your purchase contract to, so they can complete the purchase</li>
-  <li>With service providers who help us run our business, such as our website host (Cloudflare), our form provider (Web3Forms), and our phone and messaging provider, who may use it only to provide those services to us</li>
+  <li>With service providers who help us run our business, such as our website host (Cloudflare), our form provider (Web3Forms), our email provider (Brevo), a phone-number checking service that tells us whether a number is a real mobile or landline (Twilio), and our phone and messaging provider, who may use it only to provide those services to us</li>
   <li>When the law requires it, or to protect our legal rights</li>
 </ul>
 
@@ -106,6 +141,9 @@ footer a{color:#fff}
 
 <h2>Text messages</h2>
 <p>We text you only if you agreed to it, for example by checking the optional box on our form or by asking us to text you. Messages are about your property and your request. Message frequency varies, and message and data rates may apply. Reply <b>STOP</b> at any time to opt out, or <b>HELP</b> for help. Agreeing to texts is never required to get an offer. See our <a href="terms.html#sms">Terms of Use</a> for the full text-message terms.</p>
+
+<h2>Emails</h2>
+<p>If you joined our buyers list and agreed to emails, we send deals that match your criteria and occasional market updates. Every email has an unsubscribe link, and unsubscribing takes effect right away.</p>
 
 <h2>How long we keep it</h2>
 <p>We keep your information only as long as we need it to respond to you, complete any sale, and meet legal, tax and record-keeping requirements. After that, we delete it.</p>
@@ -127,6 +165,6 @@ footer a{color:#fff}
 </div></main>
 <footer><div class="wrap">
   <span>&copy; 2026 Cx2 Homebuyers LLC &middot; Houston, Texas &middot; <a href="tel:3465172534">(346) 517-2534</a> &middot; <a href="mailto:contact@cx2homebuyers.com">contact@cx2homebuyers.com</a></span>
-  <span><a href="about.html">About us</a> &middot; <a href="how-to-check-a-cash-home-buyer.html">How to check a cash buyer</a> &middot; <a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a></span>
+  <span><a href="about.html">About us</a> &middot; <a href="buyers.html">Investors: join our buyers list</a> &middot; <a href="how-to-check-a-cash-home-buyer.html">How to check a cash buyer</a> &middot; <a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a></span>
 </div></footer>
 </body></html>
