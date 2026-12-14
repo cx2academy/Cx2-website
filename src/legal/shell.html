@@ -113,10 +113,11 @@ main:has(.bhero)>.wrap{max-width:none;padding:0}
 .nav .btn[type=submit]{min-width:150px}
 @media (max-width:520px){.nav .btn{flex:1}}
 .btn:disabled{opacity:.7;cursor:wait}
+.btn[hidden]{display:none}
 .fine{font-size:.76rem;color:var(--muted);line-height:1.5;margin:14px 0 0}
 .confirmed{background:var(--bg-2);border-radius:12px;padding:16px 18px;margin:0}
 .bthanks{outline:0;text-align:center}
-.credit{text-align:center;font-size:.72rem;color:rgba(255,255,255,.8);margin:16px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.credit{position:absolute;right:14px;bottom:10px;margin:0;font-size:.66rem;color:rgba(255,255,255,.7);text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .credit a{color:inherit}
 .bcard.sent{display:flex;flex-direction:column}
 .bcard.sent .bthanks{margin:auto 0}
